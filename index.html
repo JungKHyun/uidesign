@@ -37,6 +37,10 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
 #need{height:auto;padding:12px 14px;font-size:17px;border:2px solid var(--ink);resize:vertical;display:block}
 .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;align-items:center}#ex{display:contents}
 .run{height:48px;padding:0 24px;background:var(--y);color:#111;border:0;border-radius:4px;font-weight:700;font-size:17px}
+.run small{margin-left:10px;padding:3px 8px;border-radius:3px;background:#111;color:#fff;font-size:13px;font-weight:600}
+#opt{color:var(--sub);font-size:14px;margin-top:10px;max-width:70ch}#opt a,.src a{color:inherit;text-underline-offset:3px}
+.src{display:flex;gap:4px 12px;margin-top:14px;padding:10px 14px;background:var(--soft);border-radius:4px;font-size:14px}.src b{flex:none}.src a{font-weight:600}
+@media(max-width:600px){.src{flex-direction:column}}
 #ex button{min-height:44px;padding:6px 12px;border:1px solid var(--line);background:none;border-radius:4px;font-size:14px;text-align:start}
 #st{font-size:15px;margin-top:10px}#st:empty{display:none}
 #rec{margin-top:18px;border-top:3px solid var(--ink);padding-top:16px}
@@ -50,14 +54,16 @@ header{display:flex;justify-content:space-between;align-items:flex-start;gap:12p
 </style>
 <div class="wrap"><main>
 <header><h1>디자인 조합 보드</h1><div class="menu"><button id="mkey" hidden>API 키</button><button id="minst">설치 방법</button></div></header>
+<p class="src"><b>분류 출처</b><span>스타일·컬러·글꼴·차트·업종 분류는 공개 자료 <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" target="_blank" rel="noopener noreferrer">UI UX Pro Max 2.15.0</a>(Next Level Builder, MIT 라이선스)에서 가져왔습니다. 한글 설명과 견본 그림은 이 페이지에서 새로 만들었습니다.</span></p>
 <form id="ask">
 <label for="need">무엇을 만드는지 말로 설명해 주세요. 어울리는 조합을 골라 드립니다.</label>
 <textarea class="in" id="need" rows="3" maxlength="600" placeholder="예: 학회에서 바이오 발표를 해야 해. 다만 코믹하게 하고 싶으니 어울리는 스타일 3개를 추천해 줘."></textarea>
-<div class="row"><button class="run" id="run">추천받기</button><span id="ex"></span></div>
+<div class="row"><button class="run" id="run" aria-describedby="opt"><span id="runt">추천받기</span><small id="runo">선택사항</small></button><span id="ex"></span></div>
+<p id="opt">추천받기는 쓰지 않아도 됩니다.<span id="optk"> 쓰려면 본인의 Anthropic API 키가 있어야 하고, 추천을 받을 때마다 요금이 붙습니다.</span> 아래 <a href="#self">직접 고르기</a>는 키 없이 쓸 수 있습니다.</p>
 <p id="st" role="status"></p>
 </form>
 <section id="rec" aria-label="추천 조합" hidden></section>
-<h2 class="self">직접 고르기</h2>
+<h2 class="self" id="self">직접 고르기</h2>
 <nav id="nav" aria-label="표 선택"></nav>
 <div class="bar" id="bar"></div>
 <p id="hint" aria-live="polite"></p>
@@ -347,7 +353,7 @@ function showRec() {
   $('rec').hidden = !rec; if (!rec) return;
   $('rec').innerHTML = `<p>${esc(rec.summary)}</p><div class="opts">${rec.options.map((o, i) => `<article class="opt${same(o) ? ' on' : ''}"><div class="pv">${comp(o, rec.topic)}</div><h3>${esc(o.name)}</h3><p>${esc(o.why)}</p><dl class="dl">${TABS.map(([t, n]) => { const v = t === 'charts' ? o.charts.map(c => get('charts', c).kc).join(', ') : get(t, o[t])?.ko; return v ? `<dt>${n}</dt><dd>${esc(v)}</dd>` : ''; }).join('')}<dt>주의</dt><dd>${esc(o.caution)}</dd></dl><button class="solid" data-use="${i}" aria-pressed="${same(o)}">${same(o) ? '쓰는 중' : '이 조합 쓰기'}</button></article>`).join('')}</div>`;
 }
-const setBusy = c => { busy = c; $('run').textContent = c ? '멈추기' : '추천받기'; };
+const setBusy = c => { busy = c; $('runt').textContent = c ? '멈추기' : '추천받기'; $('runo').hidden = !!c; };
 $('ask').onsubmit = async e => {
   e.preventDefault();
   if (busy) { busy.abort(); return; }
@@ -365,6 +371,7 @@ const saveRec = () => { try { localStorage.setItem(RK, JSON.stringify({need, rec
 const RID = r => r && Array.isArray(r.options) && r.options.every(o => o && Array.isArray(o.charts)) ? r : null;
 const recMoved = r => r && {...r, options:r.options.map(moved)};
 try { const s = JSON.parse(localStorage.getItem(RK)), z = s ? null : JSON.parse(localStorage.getItem('design-board-rec-v1')); if (s) { need = String(s.need || ''); rec = RID(s.rec); } else if (z) { need = String(z.need || ''); rec = recMoved(RID(z.rec)); } } catch {}
+$('opt').onclick = e => { if (e.target.closest('a')) { e.preventDefault(); $('self').scrollIntoView(); } };
 $('need').oninput = e => { need = e.target.value; };
 $('need').onkeydown = e => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); $('ask').requestSubmit(); } };
 $('ex').innerHTML = EX.map((x, i) => `<button type="button" data-x="${i}">${['학회 바이오 발표, 코믹하게','공공기관 AI 강의','빵집 카드뉴스'][i]}</button>`).join('');
@@ -378,7 +385,7 @@ function keyBox(go) {
   if ($('kd')) $('kd').onclick = () => { key = ''; try { sessionStorage.removeItem('design-board-key'); } catch {} $('dlg').close(); toast('키를 지웠습니다.'); };
   $('dlg').showModal(); $('kv').focus();
 }
-$('mkey').hidden = online; $('mkey').onclick = () => keyBox(false);
+$('mkey').hidden = $('optk').hidden = online; $('mkey').onclick = () => keyBox(false);
 
 // ---- 설치 방법 ----
 const cmd = s => `<div class="cmd"><code>${esc(s)}</code><button data-cmd="${esc(s)}">복사</button></div>`;
