@@ -1,6 +1,26 @@
-# 디자인 조합 보드
+# [디자인 조합 보드](https://uiprodesign.vercel.app)
+
+<p align="center">
+  <img src="https://img.shields.io/badge/STYLES-88-800080?style=for-the-badge" alt="스타일 88종">
+  <img src="https://img.shields.io/badge/COLORS-192-007ec6?style=for-the-badge" alt="컬러 192종">
+  <img src="https://img.shields.io/badge/FONT_PAIRINGS-74-d4b106?style=for-the-badge" alt="글꼴 조합 74종">
+  <img src="https://img.shields.io/badge/CHARTS-25-5fa80a?style=for-the-badge" alt="차트 25종">
+  <img src="https://img.shields.io/badge/INDUSTRY_RULES-192-5fa80a?style=for-the-badge" alt="업종 규칙 192종">
+</p>
+
+<p align="center">
+  <a href="https://uiprodesign.vercel.app"><img src="https://img.shields.io/badge/demo-uiprodesign.vercel.app-007ec6?logo=vercel" alt="사이트 열기"></a>
+  <a href="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill"><img src="https://img.shields.io/badge/data-UI_UX_Pro_Max_2.15.0-007ec6" alt="자료 UI UX Pro Max 2.15.0"></a>
+  <a href="https://www.fusejs.io"><img src="https://img.shields.io/badge/search-Fuse.js_7.5.0-44cc11" alt="찾기 Fuse.js 7.5.0"></a>
+  <a href="https://github.com/JungKHyun/uidesign/stargazers"><img src="https://img.shields.io/github/stars/JungKHyun/uidesign?style=flat&logo=github" alt="GitHub 별"></a>
+  <a href="https://github.com/JungKHyun/uidesign/commits/main"><img src="https://img.shields.io/github/last-commit/JungKHyun/uidesign" alt="마지막 커밋"></a>
+</p>
 
 스타일 88종, 컬러 192종, 글꼴 조합 74종, 차트 25종, 업종 규칙 192종을 그림 견본으로 둘러보고, 고른 조합으로 AI에게 줄 디자인 프롬프트를 만드는 한국어 페이지입니다.
+
+<p align="center">
+  <a href="https://uiprodesign.vercel.app"><img src="docs/screenshot.png" alt="디자인 조합 보드 화면. 왼쪽에 설명 입력칸과 스타일 견본 카드, 오른쪽에 고른 조합과 프롬프트가 보인다" width="100%"></a>
+</p>
 
 ## 기능
 
@@ -37,6 +57,7 @@ python3 tools/bundle.py
 | `looks.js` | 스타일 견본, 화면 스케치, 차트 그림 |
 | `vendor/fuse.js` | 찾기 기능에 쓰는 Fuse.js 7.5.0 |
 | `*.json` | 다섯 표의 자료. `raw`는 영문 원본, 나머지는 새로 쓴 한글 설명 |
+| `docs/screenshot.png` | 이 문서에 넣은 화면 그림 |
 | `tools/bundle.py` | 파일 하나로 묶는 도구 |
 
 ## 출처
