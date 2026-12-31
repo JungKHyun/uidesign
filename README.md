@@ -18,6 +18,8 @@
 
 스타일 88종, 컬러 192종, 글꼴 조합 74종, 차트 25종, 업종 규칙 192종을 그림 견본으로 둘러보고, 고른 조합으로 AI에게 줄 디자인 프롬프트를 만드는 한국어 페이지입니다.
 
+**바로 가기**: https://uiprodesign.vercel.app
+
 <p align="center">
   <a href="https://uiprodesign.vercel.app"><img src="docs/screenshot.png" alt="디자인 조합 보드 화면. 왼쪽에 설명 입력칸과 스타일 견본 카드, 오른쪽에 고른 조합과 프롬프트가 보인다" width="100%"></a>
 </p>
