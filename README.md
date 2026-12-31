@@ -35,9 +35,10 @@ python3 tools/bundle.py
 |---|---|
 | `index.html` | 화면과 동작 |
 | `looks.js` | 스타일 견본, 화면 스케치, 차트 그림 |
+| `vendor/fuse.js` | 찾기 기능에 쓰는 Fuse.js 7.5.0 |
 | `*.json` | 다섯 표의 자료. `raw`는 영문 원본, 나머지는 새로 쓴 한글 설명 |
 | `tools/bundle.py` | 파일 하나로 묶는 도구 |
 
 ## 출처
 
-영문 자료는 [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)(MIT), 아이콘은 [Lucide](https://lucide.dev)(ISC)를 썼습니다. 자세한 내용은 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 있습니다. 한글 설명과 한글 글꼴 짝, 견본 그림은 이 프로젝트에서 새로 만들었습니다.
+영문 자료는 [UI UX Pro Max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill)(MIT), 아이콘은 [Lucide](https://lucide.dev)(ISC), 찾기 기능은 [Fuse.js](https://www.fusejs.io)(Apache 2.0)를 썼습니다. 자세한 내용은 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)에 있습니다. 한글 설명과 한글 글꼴 짝, 견본 그림은 이 프로젝트에서 새로 만들었습니다.

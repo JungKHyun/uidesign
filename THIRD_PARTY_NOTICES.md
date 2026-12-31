@@ -51,3 +51,12 @@ WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
 ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
+
+## Fuse.js 7.5.0
+
+- 저장소: https://github.com/krisk/Fuse
+- 쓰인 곳: `vendor/fuse.js`(찾기 기능)
+- 바꾼 점: 브라우저의 script 태그로 쓰려고 배포 파일 `dist/fuse.min.cjs`를 함수로 감쌌습니다. 안쪽 코드는 그대로입니다.
+- 라이선스: Apache License 2.0. 전문은 [vendor/fuse.LICENSE.txt](vendor/fuse.LICENSE.txt)에 있습니다.
+
+Copyright (c) 2026 Kiro Risk

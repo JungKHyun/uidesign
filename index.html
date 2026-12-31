@@ -166,6 +166,7 @@ footer{color:var(--sub);font-size:14px;margin-top:44px;border-top:1px solid var(
 <dialog id="dlg" aria-labelledby="dh"><button id="dx" aria-label="닫기">×</button><div id="dt"></div></dialog>
 <div id="toast" role="status"></div>
 
+<script src="vendor/fuse.js"></script>
 <script src="looks.js"></script>
 <script>
 {
@@ -233,10 +234,16 @@ const FLT = {
 };
 const html = (t, x) => { const [p, b] = CARD[t](x), o = isOn(t, x.id); return `<article class="card${o ? ' on' : ''}" data-id="${x.id}"><button class="pic" data-pick="${x.id}" aria-pressed="${o}" aria-label="${esc(NAME[t](x))} 선택">${p}</button><span class="tick">선택됨</span><h2>${esc(NAME[t](x))}<small>${esc(title[t](x))}</small></h2>${b}<button class="more" data-more="${x.id}">표 내용 전체 보기</button></article>`; };
 
+// 찾기: 오타와 띄어쓰기 차이를 봐주고, 낱말을 여러 개 넣으면 모두 맞는 것만 비슷한 순서로 보여 준다
+const FUSE = {};
+const finder = t => FUSE[t] ||= new Fuse(D[t], {threshold:.3, ignoreLocation:true, useTokenSearch:true, tokenMatch:'all', keys:[
+  {name:'ko', weight:3}, {name:'kc', weight:3}, {name:'title', weight:3, getFn:title[t]},
+  {name:'joined', weight:2, getFn:x => [x.ko, x.kc].filter(Boolean).map(s => s.replace(/\s+/g, ''))},
+  'kd', 'kb', 'pat', 'avoid', {name:'raw', getFn:x => Object.values(x.raw).filter(Boolean).map(String)}]});
 function grid() {
   if (!D[tab]) return;
-  const f = (FLT[tab] || [])[flt[tab] || 0], s = (q[tab] || '').trim().toLowerCase();
-  const L = D[tab].filter(x => (!f || f[1](x)) && (!s || JSON.stringify([x.ko,x.kd,x.kb,x.kc,x.pat,x.avoid,x.raw]).toLowerCase().includes(s)));
+  const f = (FLT[tab] || [])[flt[tab] || 0], s = (q[tab] || '').trim();
+  const L = (s ? finder(tab).search(s).map(r => r.item) : D[tab]).filter(x => !f || f[1](x));
   const g = $('grid'); g.className = 'grid' + (tab === 'rules' || tab === 'fonts' ? ' wide' : '');
   g.innerHTML = L.length ? L.map(x => html(tab, x)).join('') : '<p>맞는 견본이 없습니다. 다른 낱말로 찾아보세요.</p>';
   $('hint').textContent = `${L.length}개. ${HINT[tab]}`;
@@ -437,7 +444,7 @@ addEventListener('keydown', e => { if (e.key === 'Escape' && document.body.class
 
 const route = () => { const h = location.hash.slice(1); tab = TABS.some(t => t[0] === h) ? h : 'styles'; bar(); nav(); grid(); };
 addEventListener('hashchange', () => { route(); const y = $('nav').offsetTop; if (scrollY > y) scrollTo(0, y); });
-document.querySelector('main').insertAdjacentHTML('beforeend', '<footer>영문 자료는 공개 패키지 UI UX Pro Max 2.15.0(MIT 라이선스, Next Level Builder)의 표를 옮긴 것입니다. 한글 설명, 한글 글꼴 짝, 업종과 팔레트의 연결, 견본 그림은 새로 만들었습니다. 아이콘은 Lucide(ISC 라이선스)입니다. 고른 조합과 추천 결과는 이 브라우저에만 저장됩니다. 추천은 AI가 고른 것이니 참고로 보세요.</footer>');
+document.querySelector('main').insertAdjacentHTML('beforeend', '<footer>영문 자료는 공개 패키지 UI UX Pro Max 2.15.0(MIT 라이선스, Next Level Builder)의 표를 옮긴 것입니다. 한글 설명, 한글 글꼴 짝, 업종과 팔레트의 연결, 견본 그림은 새로 만들었습니다. 아이콘은 Lucide(ISC 라이선스), 찾기 기능은 Fuse.js(Apache 2.0 라이선스)입니다. 고른 조합과 추천 결과는 이 브라우저에만 저장됩니다. 추천은 AI가 고른 것이니 참고로 보세요.</footer>');
 
 const start = async s => {
   if (s?.sel) { const old = s.v !== 2; sel = clean(old ? moved(s.sel) : s.sel); q = s.q || {}; flt = s.flt || {}; mine = s.mine || ''; need = s.need || need; rec = (old ? recMoved(RID(s.rec)) : RID(s.rec)) || rec; }
